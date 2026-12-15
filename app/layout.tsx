@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
+import LiquidTabBar from "@/components/liquid-tabbar/LiquidTabBar";
 import "./globals.css";
+import "./liquid-glass.css";
 import { SITE_URL } from "@/lib/site-url";
 
 // v2.0 "Clean Modern Minimalist + Glassmorphism" design system — one
@@ -99,6 +101,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      data-theme="liquid-glass"
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -108,7 +111,10 @@ export default function RootLayout({
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <LiquidTabBar />
+        </ThemeProvider>
       </body>
     </html>
   );
