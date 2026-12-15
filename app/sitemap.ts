@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@supabase/supabase-js";
 import { SITE_URL } from "@/lib/site-url";
 
 /**
@@ -18,6 +18,11 @@ import { SITE_URL } from "@/lib/site-url";
  *   routes instead of returning nothing at all.
  * - Cached for 1 hour (revalidate) so this doesn't hit the database on
  *   every single crawl request.
+ * - Uses a plain, cookie-less Supabase client. The server helper in
+ *   @/lib/supabase/server calls cookies() from next/headers, which forces
+ *   the route to be dynamic and makes Next.js throw "Dynamic server usage"
+ *   during static generation. The sitemap only reads public, published rows,
+ *   so it never needs a user session.
  */
 export const revalidate = 3600;
 
@@ -32,6 +37,17 @@ function safeDate(value: string | null | undefined): Date | undefined {
   return d;
 }
 
+function createPublicClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY");
+  }
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL },
@@ -42,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
 
     const [scriptsRes, snippetsRes] = await Promise.all([
       supabase.from("scripts").select("slug, updated_at").eq("status", "published"),
