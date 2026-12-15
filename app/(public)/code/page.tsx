@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { FileCode2 } from "lucide-react";
 
 export const metadata = {
-  title: "Source Code — Fathir Code",
+  title: "Source Code Fathir Code",
   description:
     "Jelajahi kumpulan source code dan snippet dari developer: JavaScript, Python, dan bahasa lainnya, gratis untuk digunakan.",
   alternates: { canonical: "/code" },
@@ -48,7 +48,7 @@ export default async function CodePage({ searchParams }: Props) {
         <div>
           <h1 className="text-title text-2xl text-text">Source Code</h1>
           <p className="text-sm text-muted mt-1">
-            Snippet kode dari user & admin — JS, Python, JSON, Dart, Shell, HTML.
+            Snippet kode dari user & admin JS, Python, JSON, Dart, Shell, HTML.
           </p>
         </div>
         <Link href="/dashboard/code/new">

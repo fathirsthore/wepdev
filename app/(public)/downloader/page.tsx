@@ -1,9 +1,9 @@
 import { DownloaderPanel } from "@/components/public/downloader-panel";
 
 export const metadata = {
-  title: "Downloader — TikTok, YouTube & Spotify | Fathir Code",
+  title: "Downloader TikTok, YouTube & Spotify Fathir Code",
   description:
-    "Unduh video TikTok tanpa watermark, video/audio YouTube, dan lagu Spotify — gratis, cepat, tanpa aplikasi tambahan.",
+    "Unduh video TikTok tanpa watermark, video/audio YouTube, dan lagu Spotify gratis, cepat, tanpa aplikasi tambahan.",
   alternates: { canonical: "/downloader" },
 };
 
@@ -15,7 +15,7 @@ export default function DownloaderPage() {
           Satu tempat, semua unduhan
         </h1>
         <p className="text-sm sm:text-base text-muted mt-3">
-          Tempel link TikTok, YouTube, atau Spotify — dapatkan file video atau audionya
+          Tempel link TikTok, YouTube, atau Spotify dapatkan file video atau audionya
           langsung, tanpa watermark, tanpa iklan berlebih.
         </p>
       </div>
@@ -23,7 +23,7 @@ export default function DownloaderPage() {
       <DownloaderPanel />
 
       <p className="text-center text-xs text-muted mt-10 max-w-xl mx-auto">
-        Gunakan secara bertanggung jawab — unduh hanya konten yang kamu punya hak untuk
+        Gunakan secara bertanggung jawab unduh hanya konten yang kamu punya hak untuk
         menyimpannya, dan hormati hak cipta pembuat aslinya.
       </p>
     </div>

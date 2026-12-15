@@ -9,14 +9,14 @@ export default function TermsOfServicePage() {
 
         <h2 className="text-title text-lg text-text pt-4">Penggunaan layanan</h2>
         <p>
-          Fathir Code adalah platform download dan jual-beli script digital. Dengan
+          Fathir Code adalah platform download dan jual beli script digital. Dengan
           menggunakan layanan ini, kamu setuju untuk tidak mengunggah script yang melanggar
           hukum, mengandung malware, atau melanggar hak cipta pihak lain.
         </p>
 
         <h2 className="text-title text-lg text-text pt-4">Script premium &amp; pembayaran</h2>
         <p>
-          Pembayaran script premium diproses lewat Pakasir (QRIS). Setelah pembayaran
+          Pembayaran script premium diproses lewat (QRIS). Setelah pembayaran
           terkonfirmasi, kamu mendapatkan akses download permanen untuk script tersebut.
           Tidak ada refund otomatis kecuali ada kesalahan sistem yang terverifikasi.
         </p>

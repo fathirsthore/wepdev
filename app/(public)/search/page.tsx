@@ -79,8 +79,8 @@ export default async function SearchPage({ searchParams }: Props) {
       {scripts.length === 0 ? (
         <EmptyState
           icon={SearchX}
-          title="Nggak ada script yang cocok"
-          description="Coba ubah kata kunci atau filter kategori/bahasa yang kamu pakai."
+          title="Nggak ada script yang cocok cuy!!"
+          description="Coba ubah kata kunci atau filter kategori yang kamu pakai."
         />
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

@@ -5,8 +5,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Server } from "lucide-react";
 
 export const metadata = {
-  title: "Panel & Hosting — VPS | Fathir Code",
-  description: "Sewa VPS siap pakai — berbagai spesifikasi dan provider, aktif langsung setelah pembayaran.",
+  title: "Panel & Hosting VPS Fathir Code",
+  description: "Sewa VPS siap pakai berbagai spesifikasi dan provider, aktif langsung setelah pembayaran.",
   alternates: { canonical: "/panel-hosting" },
 };
 
@@ -28,7 +28,7 @@ export default async function PanelHostingPage() {
         <EmptyState
           icon={Server}
           title="Belum ada VPS tersedia"
-          description="Stok VPS sedang kosong — cek lagi nanti."
+          description="Stok VPS sedang kosong cek lagi nanti."
         />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

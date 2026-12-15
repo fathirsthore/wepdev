@@ -7,7 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DeleteSnippetButton } from "@/components/code/delete-snippet-button";
 
-export const metadata = { title: "Kode Saya — Dashboard" };
+export const metadata = { title: "Kode Saya Dashboard" };
 
 export default async function MyCodePage() {
   const supabase = await createClient();

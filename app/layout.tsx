@@ -42,7 +42,7 @@ const KEYWORDS = [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Fathir Code — Platform Script & Code",
+    default: "Fathir Code Platform Script & Code",
     template: "%s — Fathir Code",
   },
   description:
