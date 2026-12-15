@@ -40,7 +40,7 @@ export async function Navbar() {
           {user && profile ? (
             <>
               <NotificationBell userId={user.id} />
-              <Link href="/dashboard" className="flex items-center gap-2">
+              <Link href="/dashboard/profile" className="flex items-center gap-2" aria-label="Profil">
                 <Avatar
                   src={profile.avatar_url}
                   alt={profile.username}

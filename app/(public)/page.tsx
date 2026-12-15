@@ -1,13 +1,12 @@
 import { Flame, Sparkles, Star, Heart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getCategories } from "@/lib/queries/scripts";
-import { getActiveBanners } from "@/lib/queries/banners";
 import { getUserDashboardSections } from "@/lib/queries/dashboard";
 import { Hero } from "@/components/public/hero";
 import { StatsBar } from "@/components/public/stats-bar";
 import { CategoryGrid } from "@/components/public/category-grid";
 import { ScriptSection } from "@/components/public/script-section";
-import { BannerSlider } from "@/components/dashboard-home/banner-slider";
+import BannerVideo from "@/components/banner-video";
 import { Faq } from "@/components/public/faq";
 import { DownloaderPromo } from "@/components/public/downloader-promo";
 
@@ -19,9 +18,8 @@ export default async function HomePage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [categories, banners, sections, statsRes, usersRes, codeRes] = await Promise.all([
+  const [categories, sections, statsRes, usersRes, codeRes] = await Promise.all([
     getCategories(supabase),
-    getActiveBanners(supabase),
     getUserDashboardSections(supabase, user?.id ?? null),
     supabase.from("scripts").select("download_count").eq("status", "published"),
     supabase.from("profiles").select("id", { count: "exact", head: true }),
@@ -36,7 +34,9 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <BannerSlider banners={banners} />
+      <section className="mx-auto max-w-7xl px-4 pt-6">
+        <BannerVideo variant="hero" />
+      </section>
       <DownloaderPromo />
       <StatsBar
         totalScripts={(statsRes.data ?? []).length}

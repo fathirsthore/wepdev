@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
-import LiquidTabBar from "@/components/liquid-tabbar/LiquidTabBar";
 import "./globals.css";
 import "./liquid-glass.css";
 import { SITE_URL } from "@/lib/site-url";
@@ -113,7 +112,6 @@ export default function RootLayout({
         />
         <ThemeProvider>
           {children}
-          <LiquidTabBar />
         </ThemeProvider>
       </body>
     </html>

@@ -14,6 +14,8 @@ import { LanguageSelect, NotificationToggle, ClearCacheButton } from "@/componen
 import { ExportDataButton, DeleteAccountButton } from "@/components/dashboard/privacy-actions";
 import { SettingsTabs } from "@/components/dashboard/settings-tabs";
 import { Card, CardContent } from "@/components/ui/card";
+import { Avatar } from "@/components/ui/avatar";
+import BannerVideo from "@/components/banner-video";
 import { computeUserBadge } from "@/lib/badges";
 
 export const metadata = { title: "Profile & Settings — Dashboard" };
@@ -178,6 +180,21 @@ export default async function DashboardProfilePage() {
 
   return (
     <div>
+      <BannerVideo variant="cover" className="mb-6">
+        <div className="flex items-end gap-3">
+          <Avatar
+            src={profile.avatar_url}
+            alt={profile.username}
+            fallback={profile.username}
+            size={64}
+            className="border-2 border-white/40"
+          />
+          <div className="min-w-0">
+            <p className="text-title text-lg text-text truncate">{profile.username}</p>
+            <p className="text-xs text-muted">{badge}</p>
+          </div>
+        </div>
+      </BannerVideo>
       <h1 className="text-title text-2xl text-text mb-6">Profile &amp; Settings</h1>
       <SettingsTabs sections={sections} />
     </div>

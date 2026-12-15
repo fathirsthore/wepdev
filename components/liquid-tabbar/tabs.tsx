@@ -27,11 +27,12 @@ const svg = (inner: ReactElement) => (
 
 /**
  * Urutan array = urutan tab dari kiri ke kanan = dasar arah geser konten.
+ * Sama dengan bottom nav lama: home, search, dashboard, code, profile.
  */
 export const TABS: TabItem[] = [
   {
     href: "/",
-    label: "Beranda",
+    label: "Home",
     also: ["/script"],
     icon: svg(<path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10" />),
   },
@@ -46,28 +47,29 @@ export const TABS: TabItem[] = [
     ),
   },
   {
+    href: "/dashboard",
+    label: "Dashboard",
+    icon: svg(
+      <>
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" />
+        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" />
+        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" />
+      </>
+    ),
+  },
+  {
     href: "/code",
     label: "Code",
     icon: svg(<path d="M8.5 8 4 12l4.5 4M15.5 8 20 12l-4.5 4M13.5 5.5l-3 13" />),
   },
   {
-    href: "/downloader",
-    label: "Downloader",
+    href: "/dashboard/profile",
+    label: "Profil",
     icon: svg(
       <>
-        <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" />
-        <path d="M5 19.5h14" />
-      </>
-    ),
-  },
-  {
-    href: "/panel-hosting",
-    label: "Hosting",
-    icon: svg(
-      <>
-        <rect x="4" y="4" width="16" height="6.5" rx="2" />
-        <rect x="4" y="13.5" width="16" height="6.5" rx="2" />
-        <path d="M8 7.25h.01M8 16.75h.01" />
+        <circle cx="12" cy="8.5" r="3.5" />
+        <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
       </>
     ),
   },

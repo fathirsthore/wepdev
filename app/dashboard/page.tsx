@@ -1,9 +1,8 @@
 import { Flame, Sparkles, Star, Heart } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { getActiveBanners } from "@/lib/queries/banners";
 import { getUserDashboardSections } from "@/lib/queries/dashboard";
 import { getCategories } from "@/lib/queries/scripts";
-import { BannerSlider } from "@/components/dashboard-home/banner-slider";
+import BannerVideo from "@/components/banner-video";
 import { ScriptSection } from "@/components/public/script-section";
 import { CategoryGrid } from "@/components/public/category-grid";
 
@@ -15,15 +14,16 @@ export default async function DashboardHomePage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [banners, sections, categories] = await Promise.all([
-    getActiveBanners(supabase),
+  const [sections, categories] = await Promise.all([
     getUserDashboardSections(supabase, user!.id),
     getCategories(supabase),
   ]);
 
   return (
     <div className="-m-6 md:-m-10 pb-6">
-      <BannerSlider banners={banners} />
+      <section className="mx-auto max-w-7xl px-4 pt-6">
+        <BannerVideo variant="hero" />
+      </section>
 
       <ScriptSection
         title="Trending"
