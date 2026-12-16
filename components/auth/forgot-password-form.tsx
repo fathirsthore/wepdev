@@ -8,6 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { OtpInput } from "@/components/auth/otp-input";
+import { useCooldown } from "@/components/auth/use-cooldown";
+import { friendlyAuthError } from "@/lib/auth-errors";
+import { OTP_LENGTH, RESEND_COOLDOWN_SECONDS } from "@/lib/auth-config";
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout";
 import { TurnstileWidget, CAPTCHA_ENABLED } from "@/components/auth/turnstile-widget";
 import { verifyCaptcha } from "@/lib/captcha-client";
@@ -24,6 +27,8 @@ export function ForgotPasswordForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [resent, setResent] = useState(false);
+  const cooldown = useCooldown(RESEND_COOLDOWN_SECONDS);
 
   async function handleRequest(e: React.FormEvent) {
     e.preventDefault();
@@ -51,10 +56,26 @@ export function ForgotPasswordForm() {
 
     setLoading(false);
     if (error) {
-      setError(error.message);
+      setError(friendlyAuthError(error));
       return;
     }
+    cooldown.start(RESEND_COOLDOWN_SECONDS);
     setStep("reset");
+  }
+
+  async function handleResend() {
+    if (cooldown.active) return;
+    setError(null);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/forgot-password`,
+    });
+    if (error) {
+      setError(friendlyAuthError(error));
+      return;
+    }
+    setResent(true);
+    cooldown.start(RESEND_COOLDOWN_SECONDS);
+    setTimeout(() => setResent(false), 3000);
   }
 
   async function handleReset(e: React.FormEvent) {
@@ -70,7 +91,7 @@ export function ForgotPasswordForm() {
 
     if (verifyError) {
       setLoading(false);
-      setError(verifyError.message);
+      setError(friendlyAuthError(verifyError));
       return;
     }
 
@@ -78,7 +99,7 @@ export function ForgotPasswordForm() {
 
     setLoading(false);
     if (updateError) {
-      setError(updateError.message);
+      setError(friendlyAuthError(updateError));
       return;
     }
 
@@ -105,11 +126,11 @@ export function ForgotPasswordForm() {
           <div>
             <h1 className="text-title text-2xl font-bold text-text">Masukkan kode</h1>
             <p className="mt-1 text-sm text-muted">
-              kode dikirim ke <span className="text-text">{email}</span>
+              jika email terdaftar, kode dikirim ke <span className="text-text">{email}</span>
             </p>
           </div>
 
-          <OtpInput value={otp} onChange={setOtp} length={8} />
+          <OtpInput value={otp} onChange={setOtp} length={OTP_LENGTH} autoFocus />
 
           <div>
             <Label htmlFor="new_password">Password baru</Label>
@@ -131,9 +152,35 @@ export function ForgotPasswordForm() {
             </p>
           )}
 
-          <Button type="submit" disabled={loading || otp.length < 8} className="w-full font-display">
+          <Button type="submit" disabled={loading || otp.length < OTP_LENGTH} className="w-full font-display">
             {loading ? "memperbarui..." : "Verifikasi & perbarui password"}
           </Button>
+
+          {resent && (
+            <p className="text-center font-display text-sm text-signal">kode baru terkirim</p>
+          )}
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={cooldown.active}
+            className="w-full text-center font-display text-sm text-muted hover:text-accent disabled:opacity-60 disabled:hover:text-muted"
+          >
+            {cooldown.active ? `kirim ulang kode (${cooldown.left} dtk)` : "kirim ulang kode"}
+          </button>
+          <p className="text-center text-xs text-muted">
+            tidak ada di inbox? cek folder spam.{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setOtp("");
+                setError(null);
+                setStep("request");
+              }}
+              className="text-accent hover:underline"
+            >
+              salah email?
+            </button>
+          </p>
         </form>
       </AuthSplitLayout>
     );

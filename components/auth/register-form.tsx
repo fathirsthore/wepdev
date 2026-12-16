@@ -9,6 +9,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { OAuthButtons } from "@/components/auth/oauth-buttons";
 import { OtpInput } from "@/components/auth/otp-input";
+import { useCooldown } from "@/components/auth/use-cooldown";
+import { friendlyAuthError } from "@/lib/auth-errors";
+import { OTP_LENGTH, RESEND_COOLDOWN_SECONDS } from "@/lib/auth-config";
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout";
 import { TurnstileWidget, CAPTCHA_ENABLED } from "@/components/auth/turnstile-widget";
 import { verifyCaptcha } from "@/lib/captcha-client";
@@ -26,11 +29,14 @@ export function RegisterForm() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [resent, setResent] = useState(false);
+  const [existing, setExisting] = useState(false);
+  const cooldown = useCooldown(RESEND_COOLDOWN_SECONDS);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setExisting(false);
 
     if (CAPTCHA_ENABLED && !captchaToken) {
       setError("Selesaikan verifikasi CAPTCHA dulu.");
@@ -48,7 +54,7 @@ export function RegisterForm() {
       }
     }
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -59,9 +65,17 @@ export function RegisterForm() {
 
     setLoading(false);
     if (error) {
-      setError(error.message);
+      setError(friendlyAuthError(error));
       return;
     }
+    // Email sudah terdaftar & terverifikasi: Supabase membalas "sukses" tanpa
+    // mengirim kode apa pun (anti-enumerasi). Tanpa cek ini, user menunggu
+    // kode yang tidak akan pernah datang.
+    if (data.user && data.user.identities?.length === 0) {
+      setExisting(true);
+      return;
+    }
+    cooldown.start(RESEND_COOLDOWN_SECONDS);
     setStep("otp");
   }
 
@@ -78,7 +92,7 @@ export function RegisterForm() {
 
     setLoading(false);
     if (error) {
-      setError(error.message);
+      setError(friendlyAuthError(error));
       return;
     }
     fetch("/api/account/log-login", {
@@ -92,13 +106,15 @@ export function RegisterForm() {
   }
 
   async function handleResend() {
+    if (cooldown.active) return;
     setError(null);
     const { error } = await supabase.auth.resend({ type: "signup", email });
     if (error) {
-      setError(error.message);
+      setError(friendlyAuthError(error));
       return;
     }
     setResent(true);
+    cooldown.start(RESEND_COOLDOWN_SECONDS);
     setTimeout(() => setResent(false), 3000);
   }
 
@@ -109,7 +125,7 @@ export function RegisterForm() {
         imageAlt="Verifikasi akun Fathir Code"
         eyebrow="hampir selesai"
         title="Cek email kamu"
-        subtitle="Kami kirim kode 8 digit ke alamat email yang kamu daftarkan."
+        subtitle={`Kami kirim kode ${OTP_LENGTH} digit ke alamat email yang kamu daftarkan.`}
       >
         <form onSubmit={handleVerify} className="space-y-6">
           <div>
@@ -119,7 +135,7 @@ export function RegisterForm() {
             </p>
           </div>
 
-          <OtpInput value={otp} onChange={setOtp} length={8} />
+          <OtpInput value={otp} onChange={setOtp} length={OTP_LENGTH} autoFocus />
 
           {error && (
             <p className="text-center font-display text-sm text-danger" role="alert">
@@ -130,17 +146,32 @@ export function RegisterForm() {
             <p className="text-center font-display text-sm text-signal">kode baru terkirim</p>
           )}
 
-          <Button type="submit" disabled={loading || otp.length < 8} className="w-full font-display">
+          <Button type="submit" disabled={loading || otp.length < OTP_LENGTH} className="w-full font-display">
             {loading ? "memverifikasi..." : "Verifikasi & masuk"}
           </Button>
 
           <button
             type="button"
             onClick={handleResend}
-            className="w-full text-center font-display text-sm text-muted hover:text-accent"
+            disabled={cooldown.active}
+            className="w-full text-center font-display text-sm text-muted hover:text-accent disabled:opacity-60 disabled:hover:text-muted"
           >
-            kirim ulang kode
+            {cooldown.active ? `kirim ulang kode (${cooldown.left} dtk)` : "kirim ulang kode"}
           </button>
+          <p className="text-center text-xs text-muted">
+            tidak ada di inbox? cek folder spam.{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setOtp("");
+                setError(null);
+                setStep("form");
+              }}
+              className="text-accent hover:underline"
+            >
+              salah email?
+            </button>
+          </p>
         </form>
       </AuthSplitLayout>
     );
@@ -207,6 +238,19 @@ export function RegisterForm() {
         {error && (
           <p className="font-display text-sm text-danger" role="alert">
             {error}
+          </p>
+        )}
+        {existing && (
+          <p className="font-display text-sm text-danger" role="alert">
+            Email ini sudah terdaftar.{" "}
+            <Link href="/login" className="text-accent hover:underline">
+              Login
+            </Link>{" "}
+            atau{" "}
+            <Link href="/forgot-password" className="text-accent hover:underline">
+              atur ulang password
+            </Link>
+            .
           </p>
         )}
 
