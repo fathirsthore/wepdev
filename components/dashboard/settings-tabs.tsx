@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { User, Shield, Sliders, Lock, Info } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 const tabs = [
   { id: "profile", label: "Profil", icon: User },
@@ -17,27 +16,40 @@ type TabId = (typeof tabs)[number]["id"];
 export function SettingsTabs({ sections }: { sections: Record<TabId, React.ReactNode> }) {
   const [active, setActive] = useState<TabId>("profile");
 
+  function select(id: TabId, el: HTMLElement) {
+    setActive(id);
+    el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+
   return (
     <div>
-      <div className="flex gap-1 overflow-x-auto border-b border-line mb-6">
+      <div role="tablist" aria-label="Pengaturan" className="lg-pillbar">
         {tabs.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
-            onClick={() => setActive(id)}
-            className={cn(
-              "flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 font-mono text-sm transition-colors",
-              active === id
-                ? "border-accent text-accent"
-                : "border-transparent text-muted hover:text-text"
-            )}
+            id={`tab-${id}`}
+            type="button"
+            role="tab"
+            aria-selected={active === id}
+            aria-controls="settings-panel"
+            onClick={(e) => select(id, e.currentTarget)}
+            className="lg-pill"
           >
-            <Icon size={14} />
+            <Icon size={15} />
             {label}
           </button>
         ))}
       </div>
 
-      {sections[active]}
+      <div
+        key={active}
+        id="settings-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${active}`}
+        className="lg-panel-in"
+      >
+        {sections[active]}
+      </div>
     </div>
   );
 }

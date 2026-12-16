@@ -19,13 +19,13 @@ export function ThemeToggle() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <div className="inline-flex rounded-md border border-line p-1 gap-1">
+    <div className="inline-flex rounded-full border border-line p-1 gap-1">
       {options.map(({ value, label, icon: Icon }) => (
         <button
           key={value}
           onClick={() => setTheme(value)}
           className={cn(
-            "flex items-center gap-1.5 rounded px-3 py-1.5 font-data text-xs transition-colors",
+            "flex items-center gap-1.5 rounded-full px-3 py-1.5 font-data text-xs transition-colors",
             mounted && theme === value
               ? "bg-accent text-on-brand"
               : "text-muted hover:text-text"

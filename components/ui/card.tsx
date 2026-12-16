@@ -15,7 +15,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       ref={ref}
       className={cn(
         "rounded-2xl border border-line shadow-soft",
-        variant === "glass" ? "glass" : "bg-panel",
+        variant === "glass" ? "glass" : "bg-panel lg-surface",
         className
       )}
       {...props}

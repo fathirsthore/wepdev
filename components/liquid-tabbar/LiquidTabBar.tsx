@@ -24,6 +24,7 @@ export default function LiquidTabBar() {
   const cellRefs = useRef<(HTMLLIElement | null)[]>([]);
   const drag = useRef<{ id: number; cx: number } | null>(null);
   const swallowClick = useRef(false);
+  const hotRef = useRef<number | null>(null);
 
   const activeIndex = tabIndexFor(pathname);
   const [pending, setPending] = useState<number | null>(null);
@@ -37,6 +38,14 @@ export default function LiquidTabBar() {
   useEffect(() => {
     setPending(null);
   }, [pathname]);
+
+  // Prefetch semua tab setelah halaman tenang, supaya perpindahan terasa instan.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      TABS.forEach((t) => router.prefetch(t.href));
+    }, 300);
+    return () => window.clearTimeout(id);
+  }, [router]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setReady(true));
@@ -111,6 +120,10 @@ export default function LiquidTabBar() {
     lens.style.setProperty("--dot-x", `${dot}px`);
 
     const n = nearest(cx);
+    if (hotRef.current !== n) {
+      hotRef.current = n;
+      router.prefetch(TABS[n].href); // mulai muat tujuan selagi jari masih menekan
+    }
     setHot((prev) => (prev === n ? prev : n));
   };
 
@@ -140,6 +153,7 @@ export default function LiquidTabBar() {
     const d = drag.current;
     if (!d || e.pointerId !== d.id) return;
     drag.current = null;
+    hotRef.current = null;
     const nav = navRef.current;
     if (nav?.hasPointerCapture(e.pointerId)) nav.releasePointerCapture(e.pointerId);
 
@@ -176,6 +190,7 @@ export default function LiquidTabBar() {
     <nav
       ref={navRef}
       className="lt"
+      data-liquid
       aria-label="Navigasi utama"
       data-ready={ready || undefined}
       onPointerDown={onPointerDown}

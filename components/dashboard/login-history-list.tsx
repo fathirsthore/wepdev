@@ -16,14 +16,14 @@ export function LoginHistoryList({ entries }: { entries: Entry[] }) {
   }
 
   return (
-    <div className="max-w-lg divide-y divide-line border-y border-line">
+    <div className="lg-surface max-w-lg divide-y divide-white/10 px-4">
       {entries.map((entry) => (
-        <div key={entry.id} className="flex items-center justify-between py-3">
-          <div>
+        <div key={entry.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+          <div className="min-w-0">
             <p className="font-data text-xs text-text">
               {methodLabel[entry.method] ?? entry.method}
             </p>
-            <p className="font-data text-[11px] text-muted truncate max-w-xs">
+            <p className="font-data text-[11px] text-muted truncate">
               {entry.user_agent ?? "unknown device"}
             </p>
           </div>

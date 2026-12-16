@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import "./liquid-glass.css";
+import ScrollLiquid from "@/components/liquid/scroll-liquid";
 import { SITE_URL } from "@/lib/site-url";
 
 // v2.0 "Clean Modern Minimalist + Glassmorphism" design system — one
@@ -42,17 +43,17 @@ const KEYWORDS = [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Fathir Code Platform Script & Code",
+    default: "Fathir Code — Platform Script & Code",
     template: "%s — Fathir Code",
   },
   description:
-    "FATHIR CODE adalah platform untuk mencari, berbagi, dan mengunduh script, source code, tools, dan resource developer bot Telegram, bot WhatsApp, aplikasi Flutter, panel, dll.",
+    "FATHIR CODE adalah platform untuk mencari, berbagi, dan mengunduh script, source code, tools, dan resource developer — bot Telegram, bot WhatsApp, aplikasi Flutter, panel, dan lainnya.",
   keywords: KEYWORDS,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Fathir Code",
-    title: "Fathir Code Platform Script & Code",
+    title: "Fathir Code — Platform Script & Code",
     description:
       "Platform untuk mencari, berbagi, dan mengunduh script, source code, tools, dan resource developer.",
     url: SITE_URL,
@@ -60,10 +61,17 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fathir Code Platform Script & Code",
+    title: "Fathir Code — Platform Script & Code",
     description: "Platform untuk mencari, berbagi, dan mengunduh script, source code, dan resource developer.",
   },
   robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#070914",
 };
 
 const jsonLd = {
@@ -112,6 +120,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           {children}
+          <ScrollLiquid />
         </ThemeProvider>
       </body>
     </html>

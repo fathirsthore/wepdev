@@ -85,14 +85,14 @@ export function AvatarUploader({
   }
 
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start">
       <Avatar
         src={previewUrl ?? currentUrl}
         alt={username}
         fallback={username}
         size={72}
       />
-      <div className="flex-1 space-y-3">
+      <div className="w-full min-w-0 flex-1 space-y-3">
         <div>
           <Label htmlFor="avatar_file">Upload file (JPG/PNG/GIF)</Label>
           <input
@@ -103,7 +103,7 @@ export function AvatarUploader({
             className={fileInputClass}
           />
         </div>
-        <div className="flex gap-2 items-end">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
           <div className="flex-1">
             <Label htmlFor="avatar_url">atau tempel URL gambar</Label>
             <Input

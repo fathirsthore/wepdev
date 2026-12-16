@@ -73,7 +73,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           onChange={(e) => setBio(e.target.value)}
           rows={4}
           placeholder="Bot & app developer."
-          className="flex w-full rounded-md border border-line bg-panel2 px-3 py-2 text-sm text-text font-data placeholder:text-muted/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:border-accent"
+          className="flex w-full rounded-2xl border border-line bg-panel2 px-4 py-3 text-sm text-text font-data placeholder:text-muted/70 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent focus-visible:border-accent"
         />
       </div>
 

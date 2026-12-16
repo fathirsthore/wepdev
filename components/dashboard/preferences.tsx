@@ -28,7 +28,7 @@ export function LanguageSelect({ userId, initial }: { userId: string; initial: "
         value={value}
         onChange={(e) => handleChange(e.target.value as "id" | "en")}
         disabled={saving}
-        className="h-9 rounded-md border border-line bg-panel2 px-3 text-sm font-data text-text"
+        className="h-10 rounded-full border border-line bg-panel2 px-4 text-sm font-data text-text"
       >
         <option value="id">Indonesia</option>
         <option value="en">English</option>

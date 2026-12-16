@@ -16,6 +16,7 @@ import { SettingsTabs } from "@/components/dashboard/settings-tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar } from "@/components/ui/avatar";
 import BannerVideo from "@/components/banner-video";
+import { StatBubbles } from "@/components/liquid/stat-bubbles";
 import { computeUserBadge } from "@/lib/badges";
 
 export const metadata = { title: "Profile & Settings — Dashboard" };
@@ -64,21 +65,15 @@ export default async function DashboardProfilePage() {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {[
-            { label: "downloads", value: downloadCount },
-            { label: "favorites", value: favoriteCount },
-            { label: "reviews", value: reviewCount },
-            { label: "badge", value: badge },
-          ].map((s) => (
-            <Card key={s.label}>
-              <CardContent className="text-center">
-                <p className="font-mono text-lg text-accent">{s.value}</p>
-                <p className="font-data text-[11px] text-muted uppercase">{s.label}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <StatBubbles
+          size="sm"
+          items={[
+            { label: "downloads", value: String(downloadCount) },
+            { label: "favorites", value: String(favoriteCount) },
+            { label: "reviews", value: String(reviewCount) },
+            { label: "badge", value: String(badge) },
+          ]}
+        />
 
         <div className="font-data text-xs text-muted space-y-1">
           <p>role: <span className="text-text">{profile.role}</span></p>

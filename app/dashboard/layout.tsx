@@ -36,12 +36,12 @@ export default async function DashboardLayout({
           viewer is actually an admin, so the secret path string never ends
           up in the shared client bundle every dashboard user downloads. */}
       <DashboardSidebar isAdmin={isAdmin} adminHref={isAdmin ? `/${ADMIN_BASE_PATH}` : undefined} />
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col">
         <div className="flex items-center justify-end gap-2 border-b border-line px-6 py-2 md:px-10">
           <NotificationBell userId={user.id} />
           <HamburgerMenu />
         </div>
-        <div className="flex-1 p-6 md:p-10 pb-24 md:pb-10">{children}</div>
+        <div className="flex-1 p-6 md:p-10 pb-28 md:pb-10">{children}</div>
       </div>
       <GlobalBottomNav />
     </div>
